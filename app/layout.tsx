@@ -7,6 +7,7 @@ import { CLINIC_INFO, getOpeningHoursSpecification } from "./lib/clinic-info";
 import { NAVER_BOOKING_URL } from "./lib/data";
 import { SITE_URL } from "./lib/site";
 import { SEO } from "./lib/seo";
+import { PAGES } from "./lib/pages";
 import { GA_MEASUREMENT_ID, analyticsEnabled } from "./lib/analytics";
 
 export const metadata: Metadata = {
@@ -21,7 +22,6 @@ export const metadata: Metadata = {
     "광진구 허리디스크",
     "광진구 목디스크",
     "광진구 무릎 통증",
-    "광진구 도수치료",
     "광진구 체외충격파",
     "광진구 야간진료",
     CLINIC_INFO.name,
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     description: SEO.socialDescription,
     images: ["/og/danaul-og.jpg"],
   },
-  robots: {
+  robots: process.env.NEXT_PUBLIC_NOINDEX ? { index: false, follow: false } : {
     index: true,
     follow: true,
     googleBot: {
@@ -58,6 +58,7 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
   verification: {
@@ -79,73 +80,82 @@ export const metadata: Metadata = {
 
 const clinicJsonLd = {
   "@context": "https://schema.org",
-  "@type": "MedicalClinic",
-  "@id": `${SITE_URL}/#clinic`,
-  name: CLINIC_INFO.name,
-  url: SITE_URL,
-  telephone: `+82-${CLINIC_INFO.phone.replace(/^0/, "").replace(/-/g, "-")}`,
-  image: `${SITE_URL}/og/danaul-og.jpg`,
-  medicalSpecialty: ["Orthopedic", "Neurologic"],
-  currenciesAccepted: "KRW",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: CLINIC_INFO.address.street,
-    addressLocality: CLINIC_INFO.address.locality,
-    addressRegion: CLINIC_INFO.address.region,
-    postalCode: CLINIC_INFO.address.postalCode,
-    addressCountry: CLINIC_INFO.address.country,
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: CLINIC_INFO.coordinates.lat,
-    longitude: CLINIC_INFO.coordinates.lng,
-  },
-  openingHoursSpecification: getOpeningHoursSpecification(),
-  // The clinic sits on the 광진구 / 성동구 boundary, so both districts are served.
-  areaServed: [
-    ...CLINIC_INFO.areas.districts.map((d) => `${CLINIC_INFO.address.region} ${d}`),
-    ...CLINIC_INFO.areas.gwangjin,
-    ...CLINIC_INFO.areas.seongdong,
-  ].map((name) => ({ "@type": "AdministrativeArea", name })),
-  publicAccess: true,
-  hasMap: CLINIC_INFO.maps.naver,
-  sameAs: [CLINIC_INFO.maps.naver, CLINIC_INFO.maps.kakao],
-  potentialAction: {
-    "@type": "ReserveAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: NAVER_BOOKING_URL,
-      actionPlatform: [
-        "https://schema.org/DesktopWebPlatform",
-        "https://schema.org/MobileWebPlatform",
+  "@graph": [
+    {
+      "@type": "MedicalClinic",
+      "@id": `${SITE_URL}/#clinic`,
+      name: CLINIC_INFO.name,
+      alternateName: [CLINIC_INFO.alternateName, CLINIC_INFO.nameEn],
+      url: SITE_URL,
+      telephone: `+82-${CLINIC_INFO.phone.replace(/^0/, "")}`,
+      logo: `${SITE_URL}/danaul/danaul_logo_with_text.png`,
+      image: `${SITE_URL}/og/danaul-og.jpg`,
+      // schema.org MedicalSpecialty values; "Orthopedic" is not one of them.
+      medicalSpecialty: [
+        "https://schema.org/Musculoskeletal",
+        "https://schema.org/Neurologic",
+        "https://schema.org/Surgical",
+        "https://schema.org/DietNutrition",
       ],
+      currenciesAccepted: "KRW",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: CLINIC_INFO.address.street,
+        addressLocality: CLINIC_INFO.address.locality,
+        addressRegion: CLINIC_INFO.address.region,
+        postalCode: CLINIC_INFO.address.postalCode,
+        addressCountry: CLINIC_INFO.address.country,
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: CLINIC_INFO.coordinates.lat,
+        longitude: CLINIC_INFO.coordinates.lng,
+      },
+      openingHoursSpecification: getOpeningHoursSpecification(),
+      // The clinic sits on the 광진구 / 성동구 boundary, so both districts are served.
+      areaServed: [
+        ...CLINIC_INFO.areas.districts.map((d) => `${CLINIC_INFO.address.region} ${d}`),
+        ...CLINIC_INFO.areas.gwangjin,
+        ...CLINIC_INFO.areas.seongdong,
+      ].map((name) => ({ "@type": "AdministrativeArea", name })),
+      publicAccess: true,
+      hasMap: CLINIC_INFO.maps.naver,
+      sameAs: [CLINIC_INFO.maps.naver, CLINIC_INFO.maps.kakao],
+      potentialAction: {
+        "@type": "ReserveAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: NAVER_BOOKING_URL,
+          actionPlatform: [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform",
+          ],
+        },
+      },
+      // The five clinics are departments of one practice, not MedicalProcedures.
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "진료 안내",
+        itemListElement: [
+          PAGES.spine,
+          PAGES.joint,
+          PAGES.pain,
+          PAGES.surgery,
+          PAGES.obesity,
+        ].map(({ name, path }) => ({
+          "@type": "OfferCatalog",
+          name,
+          url: `${SITE_URL}${path}`,
+        })),
+      },
     },
-  },
-  availableService: [
     {
-      "@type": "MedicalProcedure",
-      name: "척추 클리닉",
-      url: `${SITE_URL}/spine`,
-    },
-    {
-      "@type": "MedicalProcedure",
-      name: "관절 클리닉",
-      url: `${SITE_URL}/joint`,
-    },
-    {
-      "@type": "MedicalProcedure",
-      name: "통증 클리닉",
-      url: `${SITE_URL}/pain`,
-    },
-    {
-      "@type": "MedicalProcedure",
-      name: "외과 클리닉",
-      url: `${SITE_URL}/surgery`,
-    },
-    {
-      "@type": "MedicalProcedure",
-      name: "비만 클리닉",
-      url: `${SITE_URL}/obesity`,
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: CLINIC_INFO.name,
+      inLanguage: "ko-KR",
+      publisher: { "@id": `${SITE_URL}/#clinic` },
     },
   ],
 };

@@ -2,22 +2,45 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SEO } from "@/app/lib/seo";
 import Header from "@/app/ui/Header";
+import ReviewByline from "@/app/ui/ReviewByline";
+import ConditionLinks from "@/app/ui/ConditionLinks";
+import Faq from "@/app/ui/Faq";
+import { DraftNotice } from "@/app/ui/DraftBadge";
+import LumbarAnswer from "./LumbarAnswer";
 import Link from "next/link";
+import { JsonLd, pageJsonLd } from "@/app/lib/jsonld";
+import { PAGES } from "@/app/lib/pages";
 
 export const metadata: Metadata = {
   title: "척추 클리닉 · 목디스크 허리디스크",
-  description: `${SEO.areaSpecialty} 진료. 목디스크, 허리디스크, 척추관협착증, 만성 요통을 신경차단술·도수치료·체외충격파 등 비수술 치료 우선으로 진료합니다. ${SEO.borderNote}`,
+  description: `${SEO.areaSpecialty} 진료. 목디스크, 허리디스크, 척추관협착증, 만성 요통을 신경차단술·체외충격파 등 비수술 치료 우선으로 진료합니다.`,
   alternates: { canonical: "/spine" },
   openGraph: {
     title: `척추 클리닉 · 목디스크 허리디스크${SEO.titleSuffix}`,
-    description: `${SEO.areaSpecialty} 진료. 목디스크, 허리디스크, 척추관협착증, 만성 요통을 신경차단술·도수치료·체외충격파 등 비수술 치료 우선으로 진료합니다. ${SEO.borderNote}`,
+    description: `${SEO.areaSpecialty} 진료. 목디스크, 허리디스크, 척추관협착증, 만성 요통을 신경차단술·체외충격파 등 비수술 치료 우선으로 진료합니다.`,
     url: "/spine",
   },
 };
 
+const SPINE_FAQ = [
+  {
+    q: "허리디스크는 꼭 수술해야 하나요?",
+    a: "허리디스크라고 해서 모두 수술이 필요한 것은 아닙니다. 다나을신경외과는 비수술 치료를 우선하며, 수술이 필요한지는 진찰과 검사 후 결정합니다. 다리에 힘이 빠지거나 대소변 조절이 어렵다면 지체 없이 진료를 받으셔야 합니다.",
+  },
+  {
+    q: "허리디스크와 척추관협착증은 어떻게 다른가요?",
+    a: "허리디스크는 추간판이 탈출해 신경을 누르는 질환이고, 척추관협착증은 신경이 지나는 통로인 척추관이 퇴행성 변화로 좁아지는 질환입니다. 협착증은 걸을 때 다리가 저려 쉬어야 하고 허리를 굽히면 편해지는 것이 특징입니다.",
+  },
+  {
+    q: "허리디스크 비수술 치료에는 어떤 것이 있나요?",
+    a: "다나을신경외과는 신경차단술·물리치료·체외충격파 등 비수술 치료를 우선합니다. 어떤 치료가 적합한지, 얼마나 받아야 하는지는 증상과 원인에 따라 달라서 정해진 숫자가 없으며, 진료 후 상태에 맞는 치료 계획을 안내해 드립니다.",
+  },
+];
+
 export default function SpinePage() {
   return (
     <main id="main" className="min-h-screen bg-slate-50">
+      <JsonLd data={pageJsonLd(PAGES.spine, metadata.title as string)} />
       <Header />
       
       {/* Hero Section */}
@@ -56,6 +79,7 @@ export default function SpinePage() {
             10년 이상의 풍부한 임상 경험을 가진 의료진이 정확한 진단을 바탕으로<br className="hidden md:block"/>
             불필요한 수술 없이, 환자분에게 가장 적합한 1:1 맞춤형 비수술 치료를 제공합니다.
           </p>
+          <ReviewByline className="mt-6" />
         </div>
       </section>
 
@@ -128,6 +152,13 @@ export default function SpinePage() {
 
       </div>
 
+      <LumbarAnswer />
+
+      <ConditionLinks clinicPath="/spine" title="척추 질환 자세히 알아보기" />
+
+      <DraftNotice>아래 답변은 이 페이지의 기존 설명을 바탕으로 한 샘플이며 원장님 검토가 필요합니다.</DraftNotice>
+      <Faq id="spine" items={SPINE_FAQ} />
+
       {/* CTA */}
       <section className="py-24 bg-gradient-to-br from-primary to-blue-800 text-white text-center">
         <div className="container mx-auto px-4">
@@ -144,6 +175,10 @@ export default function SpinePage() {
           >
             진료 예약하기
           </Link>
+          <p className="mt-8 text-blue-100">
+            집에서 따라 할 수 있는 재활 운동:{" "}
+            <Link href="/exercise#lumbar" className="underline hover:text-white">허리디스크·척추관협착증 운동 영상</Link>
+          </p>
         </div>
       </section>
 
@@ -176,7 +211,7 @@ function DiseaseSection({ id, title, subtitle, description, symptoms, image, ali
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
              />
-             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-8">
+             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-8" aria-hidden="true" data-nosnippet>
                <span className="text-white/80 font-bold text-xl tracking-wider">{subtitle}</span>
              </div>
            </div>
@@ -197,7 +232,7 @@ function DiseaseSection({ id, title, subtitle, description, symptoms, image, ali
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
             <h4 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-red-400" />
-              주요 증상
+              {title} 주요 증상
             </h4>
             <ul className="space-y-3">
               {symptoms.map((symptom, i) => (

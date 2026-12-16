@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+// Upgrading to https (and HSTS) only makes sense when the site is served over
+// it. A plain-http staging origin would otherwise have every CSS/JS request
+// rewritten to https and fail, leaving unstyled text.
+const isHttps = !(process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("http://");
 
 // Naver Maps loads its script, tiles and API calls from these hosts.
 const naverHosts = [
@@ -38,7 +42,7 @@ const csp = [
   "media-src 'self'",
   "worker-src 'self' blob:",
   `connect-src 'self' ${naverHosts} ${gtagHost} ${gaCollectHosts}${isDev ? " ws: wss:" : ""}`,
-  "upgrade-insecure-requests",
+  ...(isHttps ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const securityHeaders = [
@@ -47,12 +51,24 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
-  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  ...(isHttps ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
   { key: "X-DNS-Prefetch-Control", value: "on" },
+  // Staging builds set NEXT_PUBLIC_NOINDEX so the test site stays out of search.
+  ...(process.env.NEXT_PUBLIC_NOINDEX
+    ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+    : []),
 ];
+
+// Dev only: origins other than localhost that may load /_next/* from `next dev`
+// (e.g. a LAN IP or staging hostname), comma-separated. Ignored by builds.
+const devOrigins = (process.env.NEXT_DEV_ORIGINS ?? "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  ...(devOrigins.length > 0 && { allowedDevOrigins: devOrigins }),
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],

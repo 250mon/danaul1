@@ -2,22 +2,45 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SEO } from "@/app/lib/seo";
 import Header from "@/app/ui/Header";
+import ReviewByline from "@/app/ui/ReviewByline";
+import AnswerBlock from "@/app/ui/AnswerBlock";
+import ConditionLinks from "@/app/ui/ConditionLinks";
+import Faq from "@/app/ui/Faq";
+import { DraftNotice } from "@/app/ui/DraftBadge";
 import Link from "next/link";
+import { JsonLd, pageJsonLd } from "@/app/lib/jsonld";
+import { PAGES } from "@/app/lib/pages";
 
 export const metadata: Metadata = {
   title: "관절 클리닉 · 무릎 어깨 통증",
-  description: `${SEO.areaSpecialty} 진료. 무릎 퇴행성 관절염, 오십견·회전근 질환, 발목 염좌, 손목 건초염을 초음파 유도 주사와 체외충격파로 치료합니다. ${SEO.borderNote}`,
+  description: `${SEO.areaSpecialty} 진료. 무릎 퇴행성 관절염, 오십견·회전근 질환, 발목 염좌, 손목 건초염을 초음파 유도 주사와 체외충격파로 치료합니다.`,
   alternates: { canonical: "/joint" },
   openGraph: {
     title: `관절 클리닉 · 무릎 어깨 통증${SEO.titleSuffix}`,
-    description: `${SEO.areaSpecialty} 진료. 무릎 퇴행성 관절염, 오십견·회전근 질환, 발목 염좌, 손목 건초염을 초음파 유도 주사와 체외충격파로 치료합니다. ${SEO.borderNote}`,
+    description: `${SEO.areaSpecialty} 진료. 무릎 퇴행성 관절염, 오십견·회전근 질환, 발목 염좌, 손목 건초염을 초음파 유도 주사와 체외충격파로 치료합니다.`,
     url: "/joint",
   },
 };
 
+const JOINT_FAQ = [
+  {
+    q: "오십견과 회전근개 질환은 어떻게 다른가요?",
+    a: "오십견(유착성 관절낭염)은 관절막이 굳어 어깨 움직임이 제한되는 질환이고, 회전근질환은 어깨를 움직이는 힘줄이 붓고 손상된 상태입니다. 팔을 위로 들거나 뒤로 젖히기 힘들면 오십견, 특정 각도에서 심하게 아프고 힘이 빠지면 회전근질환을 의심하지만 증상이 비슷해 정확한 감별 진단이 필요합니다.",
+  },
+  {
+    q: "발목을 삐었는데 그냥 두어도 되나요?",
+    a: "발목 염좌는 인대가 손상된 상태로, 초기에 적절한 고정이나 치료를 하지 않으면 인대가 느슨해져 발목을 자주 삐는 만성 발목 불안정증으로 진행될 수 있습니다. 삔 부위가 붓고 멍이 들거나 걸을 때 불안정하다면 진료를 받으세요.",
+  },
+  {
+    q: "무릎 관절염은 수술 말고 어떤 치료가 있나요?",
+    a: "다나을신경외과의원은 수술에 앞서 보존적 치료를 먼저 시행하며, 초음파 유도 주사, 인대 강화 주사, 체외충격파 등을 안내합니다. 어떤 치료가 적합한지는 진찰 후 상태에 따라 정해집니다.",
+  },
+];
+
 export default function JointPage() {
   return (
     <main id="main" className="min-h-screen bg-slate-50">
+      <JsonLd data={pageJsonLd(PAGES.joint, metadata.title as string)} />
       <Header />
       
       {/* Hero Section */}
@@ -54,8 +77,9 @@ export default function JointPage() {
           </h2>
           <p className="text-slate-600 text-lg max-w-3xl mx-auto leading-loose">
             무릎, 어깨, 발목, 손목 등 다양한 관절 통증의 원인을 정확히 파악하여<br className="hidden md:block"/>
-            인대 강화 주사, 체외충격파, 도수치료 등 근본적인 재생 치료에 집중합니다.
+            인대 강화 주사, 체외충격파 등 근본적인 재생 치료에 집중합니다.
           </p>
+          <ReviewByline className="mt-6" />
         </div>
       </section>
 
@@ -128,6 +152,37 @@ export default function JointPage() {
 
       </div>
 
+      <AnswerBlock
+        id="joint"
+        question="관절 통증은 수술 전에 어떤 치료를 받을 수 있나요?"
+        answer="무릎 퇴행성 관절염, 어깨 질환, 발목 염좌, 손목 건초염 같은 관절 통증은 수술에 앞서 보존적 치료를 먼저 시행합니다. 광진구 다나을신경외과의원은 초음파 유도 주사, 인대 강화 주사, 체외충격파로 통증의 원인을 치료합니다."
+        table={{
+          title: "부위별 대표 증상",
+          caption: "다나을신경외과 관절 클리닉 부위별 대표 증상",
+          head: ["부위", "대표 증상"],
+          rows: [
+            ["무릎", "계단을 오르내릴 때 시큰거리고, 오래 걷고 나면 붓는다"],
+            ["어깨", "팔을 들어올리기 힘들고, 밤에 통증이 심하다"],
+            ["발목", "삔 부위가 붓고 멍이 들며, 걸을 때 불안정하다"],
+            ["손목", "손목을 굽히거나 물건을 쥘 때 아프다"],
+          ],
+        }}
+        list={{
+          title: "이런 경우에는 빨리 내원하세요",
+          items: [
+            "다친 관절이 심하게 붓고 체중을 싣기 어려울 때",
+            "팔을 들어올릴 수 없거나 밤마다 통증으로 잠을 설칠 때",
+            "쉬어도 낫지 않거나 같은 부위를 반복해서 다칠 때",
+          ],
+        }}
+        draftNote="치료 방법은 이 페이지의 기존 설명을 따랐고, 내원 기준은 샘플입니다. 원장님 검토가 필요합니다."
+      />
+
+      <ConditionLinks clinicPath="/joint" title="관절 질환 자세히 알아보기" />
+
+      <DraftNotice>관절 클리닉 FAQ는 이 페이지의 기존 설명을 바탕으로 한 샘플이며 원장님 검토가 필요합니다.</DraftNotice>
+      <Faq id="joint" items={JOINT_FAQ} />
+
       {/* CTA */}
       <section className="py-24 bg-gradient-to-br from-primary to-blue-800 text-white text-center">
         <div className="container mx-auto px-4">
@@ -144,6 +199,11 @@ export default function JointPage() {
           >
             진료 예약하기
           </Link>
+          <p className="mt-8 text-blue-100">
+            집에서 따라 할 수 있는 재활 운동:{" "}
+            <Link href="/exercise#knee" className="underline hover:text-white">무릎 SLR 운동 영상</Link>,{" "}
+            <Link href="/exercise#shoulder" className="underline hover:text-white">어깨 펜듈럼 운동 영상</Link>
+          </p>
         </div>
       </section>
 
@@ -176,7 +236,7 @@ function DiseaseSection({ id, title, subtitle, description, symptoms, image, ali
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
              />
-             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-8">
+             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-8" aria-hidden="true" data-nosnippet>
                <span className="text-white/80 font-bold text-xl tracking-wider">{subtitle}</span>
              </div>
            </div>
@@ -197,7 +257,7 @@ function DiseaseSection({ id, title, subtitle, description, symptoms, image, ali
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
             <h4 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-red-400" />
-              주요 증상
+              {title} 주요 증상
             </h4>
             <ul className="space-y-3">
               {symptoms.map((symptom, i) => (

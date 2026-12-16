@@ -3,6 +3,8 @@ import Header from "@/app/ui/Header";
 import Contact from "./components/Contact";
 import { CLINIC_INFO } from "@/app/lib/clinic-info";
 import { SEO } from "@/app/lib/seo";
+import { JsonLd, pageJsonLd } from "@/app/lib/jsonld";
+import { PAGES } from "@/app/lib/pages";
 
 export const metadata: Metadata = {
   title: "진료시간 · 오시는 길",
@@ -22,6 +24,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="relative w-full">
+      <JsonLd data={pageJsonLd(PAGES.contact, metadata.title as string)} />
       {/* Navigation */}
       <Header />
       

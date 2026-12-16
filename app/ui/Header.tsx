@@ -41,11 +41,13 @@ export default function Header() {
 
   const navLinks = [
     { name: "진료안내", href: "/" },
+    { name: "의료진", href: "/doctor" },
     { name: "척추클리닉", href: "/spine" },
     { name: "관절클리닉", href: "/joint" },
     { name: "통증클리닉", href: "/pain" },
     { name: "외과클리닉", href: "/surgery" },
     { name: "비만클리닉", href: "/obesity" },
+    { name: "운동 영상", href: "/exercise" },
     { name: "진료시간/오시는길", href: "/contact" },
   ];
 
