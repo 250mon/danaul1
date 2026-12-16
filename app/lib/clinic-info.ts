@@ -20,6 +20,9 @@ type ServedDong = (typeof GWANGJIN_DONG)[number] | (typeof SEONGDONG_DONG)[numbe
 
 export const CLINIC_INFO = {
   name: '다나을신경외과의원',
+  /** Shorter name patients use, and the English name, for structured data. */
+  alternateName: '다나을신경외과',
+  nameEn: 'Danaul Neurosurgery Clinic',
   phone: '02-465-9898',
   specialty: {
     primary: '정형외과',

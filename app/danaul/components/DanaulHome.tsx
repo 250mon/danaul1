@@ -105,7 +105,7 @@ export default function DanaulHome() {
   ]);
 
   return (
-    <div id="main" className="relative w-full min-h-screen bg-slate-50">
+    <main id="main" className="relative w-full min-h-screen bg-slate-50">
       {/* Navigation */}
       <Header />
       
@@ -154,6 +154,6 @@ export default function DanaulHome() {
       
       {/* Desktop Component - shown only on medium+ screens */}
       <DanaulDesktop />
-    </div>
+    </main>
   );
 }

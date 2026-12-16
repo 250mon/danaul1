@@ -2,22 +2,45 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SEO } from "@/app/lib/seo";
 import Header from "@/app/ui/Header";
+import ReviewByline from "@/app/ui/ReviewByline";
+import AnswerBlock from "@/app/ui/AnswerBlock";
+import ConditionLinks from "@/app/ui/ConditionLinks";
+import Faq from "@/app/ui/Faq";
+import { DraftNotice } from "@/app/ui/DraftBadge";
 import Link from "next/link";
+import { JsonLd, pageJsonLd } from "@/app/lib/jsonld";
+import { PAGES } from "@/app/lib/pages";
 
 export const metadata: Metadata = {
   title: "외과 클리닉 · 상처 봉합 골절",
-  description: `${SEO.areaSpecialty} 진료. 열상 봉합, 타박상·골절, 내향성 발톱, 피지낭(표피낭종) 제거, 창상 감염을 X-ray·초음파로 진단하고 흉터를 최소화해 처치합니다. ${SEO.borderNote}`,
+  description: `${SEO.areaSpecialty} 진료. 열상 봉합, 타박상·골절, 내향성 발톱, 피지낭(표피낭종) 제거, 창상 감염을 X-ray·초음파로 진단하고 흉터를 최소화해 처치합니다.`,
   alternates: { canonical: "/surgery" },
   openGraph: {
     title: `외과 클리닉 · 상처 봉합 골절${SEO.titleSuffix}`,
-    description: `${SEO.areaSpecialty} 진료. 열상 봉합, 타박상·골절, 내향성 발톱, 피지낭(표피낭종) 제거, 창상 감염을 X-ray·초음파로 진단하고 흉터를 최소화해 처치합니다. ${SEO.borderNote}`,
+    description: `${SEO.areaSpecialty} 진료. 열상 봉합, 타박상·골절, 내향성 발톱, 피지낭(표피낭종) 제거, 창상 감염을 X-ray·초음파로 진단하고 흉터를 최소화해 처치합니다.`,
     url: "/surgery",
   },
 };
 
+const SURGERY_FAQ = [
+  {
+    q: "다쳤을 때 단순 타박상인지 골절인지 어떻게 알 수 있나요?",
+    a: "타박상과 골절은 초기 증상이 비슷할 수 있어 겉모습만으로 구분하기 어렵습니다. 다친 부위를 눌렀을 때 찌르는 듯이 아프거나 모양이 변형되고 힘을 주기 어렵다면 골절이 의심되며, X-ray 등 영상 진단으로 뼈의 이상 여부를 확인합니다.",
+  },
+  {
+    q: "피지낭(표피낭종)은 꼭 제거해야 하나요?",
+    a: "크기가 작고 증상이 없으면 경과를 지켜볼 수 있지만, 커지거나 붉게 붓고 아픈 염증이 생기면 치료가 필요합니다. 낭의 벽이 남으면 재발하므로 제거할 때는 완전히 제거하는 것이 중요합니다.",
+  },
+  {
+    q: "상처에 고름이 나고 열이 나면 어떻게 하나요?",
+    a: "상처가 붉어지고 붓기와 통증이 심해지며 고름이나 진물, 발열이나 오한이 있다면 창상 감염일 수 있습니다. 소독과 항생제 치료, 필요하면 배농 처치가 늦어지면 봉와직염이나 패혈증으로 진행될 수 있으니 바로 내원하세요.",
+  },
+];
+
 export default function SurgeryPage() {
   return (
     <main id="main" className="min-h-screen bg-slate-50">
+      <JsonLd data={pageJsonLd(PAGES.surgery, metadata.title as string)} />
       <Header />
       
       {/* Hero Section */}
@@ -50,12 +73,13 @@ export default function SurgeryPage() {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-8">
-            365일 안심할 수 있는 <span className="text-primary">외과 주치의</span>
+            가까이에서 믿고 맡길 수 있는 <span className="text-primary">외과 주치의</span>
           </h2>
           <p className="text-slate-600 text-lg max-w-3xl mx-auto leading-loose">
             찰과상부터 골절까지, 초기 처치가 예후를 결정합니다.<br className="hidden md:block"/>
             다나을 신경외과는 숙련된 의료진이 흉터를 최소화하는 섬세한 치료를 제공합니다.
           </p>
+          <ReviewByline className="mt-6" />
         </div>
       </section>
 
@@ -143,6 +167,38 @@ export default function SurgeryPage() {
 
       </div>
 
+      <AnswerBlock
+        id="surgery"
+        question="어떤 상처와 외과 질환을 진료하나요?"
+        answer="광진구 다나을신경외과의원은 열상, 타박상·골절, 내향성 발톱, 피지낭(표피낭종), 창상 감염을 진료합니다. 골절이 의심되면 X-ray와 초음파로 확인하고, 상처는 세척과 봉합, 염증이 있으면 소독과 배농 등으로 처치합니다."
+        table={{
+          title: "상황별 진료",
+          caption: "다나을신경외과 외과 클리닉 상황별 진료",
+          head: ["상황", "처치"],
+          rows: [
+            ["찢어진 상처(열상)", "세척 후 필요하면 봉합"],
+            ["멍과 골절이 의심될 때", "X-ray 등 영상 검사로 뼈의 이상 확인"],
+            ["내향성 발톱", "부분 절제술 또는 교정 치료"],
+            ["피지낭", "작고 증상이 없으면 경과 관찰, 커지거나 염증이 있으면 치료"],
+            ["창상 감염", "소독과 항생제 치료, 필요시 배농"],
+          ],
+        }}
+        list={{
+          title: "이런 경우에는 바로 내원하세요",
+          items: [
+            "상처에서 피가 멈추지 않거나 내부 조직이 보일 때",
+            "다친 부위의 모양이 변형되거나 움직이기 어려울 때",
+            "상처가 붉게 붓고 고름이 나오며 열이나 오한이 있을 때",
+          ],
+        }}
+        draftNote="처치 내용은 이 페이지의 기존 설명을 따랐습니다. 내원 기준은 샘플이며 원장님 검토가 필요합니다."
+      />
+
+      <ConditionLinks clinicPath="/surgery" title="외과 질환 자세히 알아보기" />
+
+      <DraftNotice>외과 클리닉 FAQ는 이 페이지의 기존 설명을 바탕으로 한 샘플이며 원장님 검토가 필요합니다.</DraftNotice>
+      <Faq id="surgery" items={SURGERY_FAQ} />
+
       {/* CTA */}
       <section className="py-24 bg-gradient-to-br from-primary to-blue-800 text-white text-center">
         <div className="container mx-auto px-4">
@@ -196,7 +252,7 @@ function DiseaseSection({ id, title, subtitle, description, symptoms, image, ali
              ) : (
                <div className="absolute inset-0 bg-gradient-to-br from-slate-300 to-slate-400" />
              )}
-             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-8">
+             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-8" aria-hidden="true" data-nosnippet>
                <span className="text-white/80 font-bold text-xl tracking-wider">{subtitle}</span>
              </div>
            </div>
@@ -217,7 +273,7 @@ function DiseaseSection({ id, title, subtitle, description, symptoms, image, ali
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
             <h4 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-red-400" />
-              주요 증상
+              {title} 주요 증상
             </h4>
             <ul className="space-y-3">
               {symptoms.map((symptom, i) => (

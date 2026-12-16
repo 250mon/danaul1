@@ -1,0 +1,47 @@
+# Staging copy of the site for testing before a real deployment.
+#
+#   cp .env.staging.example .env.staging   # then fill it in
+#   docker compose -p danaul-staging -f docker-compose.staging.yml --env-file .env.staging up -d --build
+#
+# Separate project, port, popup volume and network alias from production, so
+# the two never share state. REDIS_URL is deliberately not forwarded: staging
+# must not write popup edits into the production Redis. The build is noindex
+# (robots.txt, meta robots and X-Robots-Tag).
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_NAVER_CLIENT_ID: ${NEXT_PUBLIC_NAVER_CLIENT_ID:-}
+        NEXT_PUBLIC_NAVER_MAP_AUTH_PARAM: ${NEXT_PUBLIC_NAVER_MAP_AUTH_PARAM:-ncpKeyId}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in .env.staging to the staging origin}
+        NEXT_PUBLIC_NAVER_SITE_VERIFICATION: ""
+        NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ""
+        NEXT_PUBLIC_NOINDEX: "1"
+    ports:
+      - "${WEB_PORT:-3100}:3000"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env.staging before starting}
+      POPUP_STORAGE_FILE: /app/data/popups-config.json
+    volumes:
+      - popup-data:/app/data
+    restart: unless-stopped
+    init: true
+    networks:
+      edge:
+        aliases:
+          - danaul-staging-web
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+networks:
+  edge:
+    name: edge
+    external: true
+
+volumes:
+  popup-data:

@@ -1,0 +1,40 @@
+# Hot-reloading staging: `next dev` on a bind mount, so edits show up in the
+# browser without a rebuild. Use docker-compose.staging.yml to test the real
+# production build instead.
+#
+#   docker compose -p danaul-staging-dev -f docker-compose.staging.dev.yml --env-file .env.staging up --build
+#
+# Separate project, port and popup volume from both production and the
+# production-like staging, and REDIS_URL is not forwarded. If you browse from
+# another machine, list its origin in NEXT_DEV_ORIGINS (see .env.staging.example).
+# NEXT_PUBLIC_* values are read at runtime by `next dev`, so no build args.
+services:
+  web:
+    build:
+      context: .
+      target: dependencies
+    command: npx next dev -H 0.0.0.0 -p 3000
+    ports:
+      - "${DEV_PORT:-3101}:3000"
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Bind-mount file events can be missed (Docker Desktop, network drives); polling is the fallback.
+      WATCHPACK_POLLING: ${WATCHPACK_POLLING:-false}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3101}
+      NEXT_PUBLIC_NAVER_CLIENT_ID: ${NEXT_PUBLIC_NAVER_CLIENT_ID:-}
+      NEXT_PUBLIC_NAVER_MAP_AUTH_PARAM: ${NEXT_PUBLIC_NAVER_MAP_AUTH_PARAM:-ncpKeyId}
+      NEXT_PUBLIC_NOINDEX: "1"
+      NEXT_DEV_ORIGINS: ${NEXT_DEV_ORIGINS:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env.staging before starting}
+      POPUP_STORAGE_FILE: /app/data/popups-config.json
+    volumes:
+      - .:/app
+      # Keep the image's dependencies and build cache out of the bind mount.
+      - /app/node_modules
+      - /app/.next
+      - popup-data:/app/data
+    init: true
+
+volumes:
+  popup-data:

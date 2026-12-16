@@ -36,9 +36,9 @@ export default function Hero({ backgroundImage, title, subtitle, description }: 
           </span>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-800 mb-6 leading-[1.2] tracking-tight">
             <span className="block">
-              통증 없는 내일,<br/>
+              통증 없는 내일,{" "}<br/>
               <span className="text-primary">다나을</span>과 함께
-            </span>
+            </span>{" "}
             <span className="block mt-4 text-base md:text-lg font-semibold text-slate-500 tracking-normal">
               {title}
             </span>

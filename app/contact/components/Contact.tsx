@@ -8,7 +8,7 @@ import { trackEvent } from "@/app/lib/analytics";
 
 export default function Contact() {
   return (
-    <div id="main" className="min-h-screen bg-slate-50 pt-24 md:pt-32 pb-20">
+    <main id="main" className="min-h-screen bg-slate-50 pt-24 md:pt-32 pb-20">
       {/* Decorative Background Elements */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
          <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-100 rounded-full blur-[120px] opacity-60 translate-x-1/3 -translate-y-1/3" />
@@ -190,6 +190,6 @@ export default function Contact() {
 
         </div>
       </div>
-    </div>
+    </main>
   );
 } 

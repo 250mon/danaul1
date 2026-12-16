@@ -63,8 +63,8 @@ export default function SectionCard({
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:hidden" />
-              <div className="absolute bottom-0 left-0 p-6 md:p-8 md:hidden">
-                <h3 className="text-white text-2xl font-bold">{title}</h3>
+              <div className="absolute bottom-0 left-0 p-6 md:p-8 md:hidden" aria-hidden="true" data-nosnippet>
+                <p className="text-white text-2xl font-bold">{title}</p>
               </div>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default function SectionCard({
               href={link || "/contact"}
               className="inline-flex items-center gap-2 font-semibold text-primary hover:text-blue-800 transition-colors group"
             >
-              자세히 보기 
+              {title} 자세히 보기
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </Link>
           </div>

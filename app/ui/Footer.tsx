@@ -44,11 +44,11 @@ export default function Footer() {
           {/* Quick Links */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
             <div className="space-y-3">
-              <h3 className="font-bold text-slate-800">진료안내</h3>
+              <p className="font-bold text-slate-800">진료안내</p>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/" className="hover:text-blue-600 transition-colors">
-                    병원소개
+                  <Link href="/doctor" className="hover:text-blue-600 transition-colors">
+                    의료진 소개
                   </Link>
                 </li>
                 <li>
@@ -59,7 +59,7 @@ export default function Footer() {
               </ul>
             </div>
             <div className="space-y-3">
-              <h3 className="font-bold text-slate-800">클리닉</h3>
+              <p className="font-bold text-slate-800">클리닉</p>
               <ul className="space-y-2">
                 <li>
                   <Link href="/spine" className="hover:text-blue-600 transition-colors">
@@ -79,7 +79,7 @@ export default function Footer() {
               </ul>
             </div>
             <div className="space-y-3">
-              <h3 className="font-bold text-slate-800">클리닉</h3>
+              <p className="font-bold text-slate-800">클리닉</p>
               <ul className="space-y-2">
                  <li>
                   <Link href="/surgery" className="hover:text-blue-600 transition-colors">
