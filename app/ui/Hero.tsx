@@ -10,9 +10,27 @@ interface HeroProps {
   title: string;
   subtitle: string;
   description?: string;
+  /** Overrides for the English site; the defaults are the Korean copy. */
+  headline?: React.ReactNode;
+  bookLabel?: string;
+  callLabel?: string;
+  phoneHref?: string;
+  phoneDisplay?: string;
+  scrollLabel?: string;
 }
 
-export default function Hero({ backgroundImage, title, subtitle, description }: HeroProps) {
+export default function Hero({
+  backgroundImage,
+  title,
+  subtitle,
+  description,
+  headline,
+  bookLabel = "진료 예약하기",
+  callLabel = "전화",
+  phoneHref = `tel:${CLINIC_INFO.phone}`,
+  phoneDisplay = CLINIC_INFO.phone,
+  scrollLabel = "Scroll Down",
+}: HeroProps) {
   return (
     <section className="relative w-full h-[80vh] md:h-[90vh] flex items-center justify-center overflow-hidden">
       {/* Background with parallax-like feel or static fixed */}
@@ -36,8 +54,12 @@ export default function Hero({ backgroundImage, title, subtitle, description }: 
           </span>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-800 mb-6 leading-[1.2] tracking-tight">
             <span className="block">
-              통증 없는 내일,{" "}<br/>
-              <span className="text-primary">다나을</span>과 함께
+              {headline ?? (
+                <>
+                  통증 없는 내일,{" "}<br/>
+                  <span className="text-primary">다나을</span>과 함께
+                </>
+              )}
             </span>{" "}
             <span className="block mt-4 text-base md:text-lg font-semibold text-slate-500 tracking-normal">
               {title}
@@ -55,17 +77,17 @@ export default function Hero({ backgroundImage, title, subtitle, description }: 
               onClick={() => trackEvent("booking_click", { location: "hero" })}
               className="px-8 py-4 bg-primary text-white rounded-xl font-bold text-lg shadow-lg hover:bg-blue-800 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center gap-2"
             >
-              진료 예약하기
+              {bookLabel}
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </a>
             <a
-              href={`tel:${CLINIC_INFO.phone}`}
+              href={phoneHref}
               onClick={() => trackEvent("tel_click", { location: "hero" })}
               className="px-8 py-4 bg-white text-primary border border-blue-100 rounded-xl font-bold text-lg shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
             >
-              전화 {CLINIC_INFO.phone}
+              {callLabel} {phoneDisplay}
             </a>
           </div>
         </div>
@@ -78,7 +100,7 @@ export default function Hero({ backgroundImage, title, subtitle, description }: 
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce opacity-50" aria-hidden="true">
-        <span className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-2">Scroll Down</span>
+        <span className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-2">{scrollLabel}</span>
         <svg className="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
         </svg>

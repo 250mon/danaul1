@@ -1,6 +1,7 @@
 import { SITE_URL } from './site';
 import { PAGES, type PageInfo } from './pages';
 import { CONTENT_REVIEW, DOCTOR_ID_PATH } from './doctor';
+import { enPath, type Locale } from './i18n';
 
 /** Renders one JSON-LD block. `<` is escaped so page text can never close the tag. */
 export function JsonLd({ data }: { data: object }) {
@@ -14,11 +15,19 @@ export function JsonLd({ data }: { data: object }) {
 
 /**
  * Page-level graph: a MedicalWebPage tied to the sitewide clinic/website nodes
- * (see app/layout.tsx) plus its breadcrumb trail. Add `reviewedBy` here only
+ * (see lib/clinic-jsonld.ts) plus its breadcrumb trail. Add `reviewedBy` here only
  * once a named reviewer is shown on the page.
  */
-export function pageJsonLd(page: PageInfo, headline: string) {
-  const url = `${SITE_URL}${page.path}`;
+export function pageJsonLd(page: PageInfo, headline: string, locale: Locale = 'ko') {
+  const en = locale === 'en';
+  const path = en ? enPath(page.path) : page.path;
+  const url = `${SITE_URL}${path}`;
+  const homeUrl = en ? `${SITE_URL}${enPath('/')}` : `${SITE_URL}/`;
+  // The Korean sign-off does not cover the English translation, so the English
+  // pages claim a reviewer only once englishReviewedAt is set.
+  const reviewedAt = en ? CONTENT_REVIEW.englishReviewedAt : CONTENT_REVIEW.reviewedAt;
+  const reviewed = !CONTENT_REVIEW.draft && !!reviewedAt;
+  const doctorId = en ? `${SITE_URL}${enPath('/doctor')}#physician` : `${SITE_URL}${DOCTOR_ID_PATH}`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -27,21 +36,21 @@ export function pageJsonLd(page: PageInfo, headline: string) {
         '@id': `${url}#webpage`,
         url,
         name: headline,
-        inLanguage: 'ko-KR',
-        isPartOf: { '@id': `${SITE_URL}/#website` },
+        inLanguage: en ? 'en' : 'ko-KR',
+        isPartOf: { '@id': en ? `${homeUrl}#website` : `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#clinic` },
         dateModified: page.modified,
         // Claim a reviewer only once the physician has actually signed off.
-        ...(!CONTENT_REVIEW.draft && {
-          reviewedBy: { '@id': `${SITE_URL}${DOCTOR_ID_PATH}` },
-          lastReviewed: CONTENT_REVIEW.reviewedAt,
+        ...(reviewed && {
+          reviewedBy: { '@id': doctorId },
+          lastReviewed: reviewedAt,
         }),
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: PAGES.home.name, item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: page.name, item: url },
+          { '@type': 'ListItem', position: 1, name: en ? PAGES.home.nameEn : PAGES.home.name, item: homeUrl },
+          { '@type': 'ListItem', position: 2, name: en ? page.nameEn : page.name, item: url },
         ],
       },
     ],

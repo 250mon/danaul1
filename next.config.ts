@@ -68,6 +68,7 @@ const devOrigins = (process.env.NEXT_DEV_ORIGINS ?? "")
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: { globalNotFound: true },
   ...(devOrigins.length > 0 && { allowedDevOrigins: devOrigins }),
   poweredByHeader: false,
   images: {

@@ -12,6 +12,12 @@ export const CONTENT_REVIEW = {
   draft: false as boolean,
   /** Date the physician last reviewed the page copy (ISO). Update on each review. */
   reviewedAt: "2026-12-16",
+  /**
+   * Date the physician read and approved the ENGLISH translations (ISO), or null.
+   * While null, English pages say they are translations of the Korean pages and
+   * never claim physician review - the Korean sign-off above does not cover them.
+   */
+  englishReviewedAt: null as string | null,
 } as const;
 
 export const DOCTOR = {
@@ -51,3 +57,35 @@ export const DOCTOR = {
 } as const;
 
 export const DOCTOR_ID_PATH = "/doctor#physician";
+
+/**
+ * English rendering of DOCTOR. Names are transliterated (Revised Romanization),
+ * with the original Korean kept, because the physician's preferred romanization
+ * and the institutions' official English names have not been confirmed.
+ */
+export const DOCTOR_EN = {
+  /** Romanization chosen by the clinic. */
+  name: "Song Jye Y.",
+  nameKo: DOCTOR.name,
+  role: "Director",
+  credential: "Specialist in Neurosurgery",
+  education: [
+    "Yonsei University, College of Engineering (graduate)",
+    "M.S., Rensselaer Polytechnic Institute, NY",
+    "Inha University, College of Medicine (graduate)",
+  ],
+  career: [
+    "Neurosurgery Specialist, Asan Medical Center, Seoul (서울아산병원)",
+    "Clinical Fellow, Korea University Guro Hospital (고대구로병원)",
+    "Head of Neurosurgery, Guro Sungsim Hospital (구로성심병원)",
+    "Head of Neurosurgery, Choi Won-ho Hospital (최원호병원)",
+    "Head of Neurosurgery, Gangseo Nanuri Hospital (강서나누리병원)",
+    "Head of Neurosurgery, Paju Inbon Hospital (파주인본병원)",
+  ],
+  societies: [
+    "Regular member, Korean Neurosurgical Society",
+    "Regular member, Korean Spinal Neurosurgery Society",
+    "Regular member, Korean Society of Minimally Invasive Spine Surgery",
+    "Regular member, Korean Neurotraumatology Society",
+  ],
+} as const;

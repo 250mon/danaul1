@@ -1,6 +1,7 @@
 import { CLINIC_INFO } from "@/app/lib/clinic-info";
 import { SITE_URL } from "@/app/lib/site";
 import { PAGES } from "@/app/lib/pages";
+import { enPath } from "@/app/lib/i18n";
 import { conditionPath, publishedConditions } from "@/app/lib/conditions";
 
 export const dynamic = "force-static";
@@ -25,6 +26,9 @@ export function GET() {
     page(PAGES.obesity),
     page(PAGES.exercise),
     page(PAGES.contact, `: 평일 ${hours.weekday}, 화요일 야간진료 ${hours.tuesday_evening}, 토요일 ${hours.saturday}, 일요일·공휴일 ${hours.closed}`),
+    "",
+    "## English (international patients)",
+    ...Object.values(PAGES).map(({ path, nameEn }) => `- [${nameEn}](${SITE_URL}${enPath(path)})`),
     "",
     ...(publishedConditions().length
       ? [
