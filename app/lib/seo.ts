@@ -1,4 +1,4 @@
-import { CLINIC_INFO } from './clinic-info';
+import { CLINIC_INFO, CLINIC_INFO_EN } from './clinic-info';
 
 const { areas, specialty, hours, name, phone } = CLINIC_INFO;
 const [firstDistrict, secondDistrict] = areas.districts;
@@ -47,5 +47,25 @@ export const SEO = {
     ]),
     ...areas.gwangjin.map((dong) => `${dong} ${specialty.primary}`),
     ...areas.seongdong.slice(0, 3).map((dong) => `${dong} ${specialty.primary}`),
+  ],
+};
+
+const en = CLINIC_INFO_EN;
+
+/** English counterparts of SEO. English descriptions run to about 160 characters. */
+export const SEO_EN = {
+  areaSpecialty: `${en.specialty.label} in ${en.areas.districts.join(' & ')}, Seoul`,
+  siteTitle: `${en.name} | ${en.specialty.label} in ${en.areas.districts[0]}, Seoul`,
+  titleSuffix: ` | ${en.name}`,
+  borderNote: `The clinic sits on the border of ${en.areas.districts.join(' and ')}, so it is easy to reach from both.`,
+  shortDescription:
+    `${en.specialty.label} clinic in ${en.areas.districts[0]}, Seoul, near ${en.transit.station} (${en.transit.subwayLine}). ` +
+    `Spine, joint, pain, wound care and weight management.`,
+  keywords: [
+    ...en.areas.districts.flatMap((d) => [`${d} orthopedics`, `${d} neurosurgery`]),
+    `Seoul spine clinic`,
+    `Seoul pain clinic`,
+    `${en.transit.station} clinic`,
+    en.name,
   ],
 };

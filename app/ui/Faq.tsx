@@ -6,12 +6,12 @@ export interface QA {
 }
 
 /** Visible Q&A and its FAQPage markup from one list, so the two cannot differ. */
-export default function Faq({ id, items }: { id: string; items: QA[] }) {
+export default function Faq({ id, items, title = "자주 묻는 질문" }: { id: string; items: QA[]; title?: string }) {
   return (
     <section aria-labelledby={`${id}-faq`} className="py-20 bg-white">
       <div className="container mx-auto px-4 max-w-3xl">
         <h2 id={`${id}-faq`} className="text-3xl md:text-4xl font-bold text-slate-800 mb-10 text-center">
-          자주 묻는 질문
+          {title}
         </h2>
         <div className="space-y-8">
           {items.map(({ q, a }) => (

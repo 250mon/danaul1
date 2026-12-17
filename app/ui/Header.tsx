@@ -3,11 +3,18 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { NAVER_BOOKING_URL } from "../lib/data";
 import { trackEvent } from "../lib/analytics";
+import { UI, isEnglishPath, localePath, switchTarget } from "../lib/i18n";
 
 export default function Header() {
+  // The language follows the URL, so pages never have to pass it down.
+  const pathname = usePathname() ?? "/";
+  const locale = isEnglishPath(pathname) ? "en" : "ko";
+  const t = UI[locale];
+  const switchTo = switchTarget(pathname);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -39,17 +46,10 @@ export default function Header() {
 
   /* Removed getSectionHref function as it is no longer needed */
 
-  const navLinks = [
-    { name: "진료안내", href: "/" },
-    { name: "의료진", href: "/doctor" },
-    { name: "척추클리닉", href: "/spine" },
-    { name: "관절클리닉", href: "/joint" },
-    { name: "통증클리닉", href: "/pain" },
-    { name: "외과클리닉", href: "/surgery" },
-    { name: "비만클리닉", href: "/obesity" },
-    { name: "운동 영상", href: "/exercise" },
-    { name: "진료시간/오시는길", href: "/contact" },
-  ];
+  const navLinks = t.nav.map((link) => ({
+    name: link.name,
+    href: localePath(locale, link.href),
+  }));
 
   return (
     <header
@@ -61,10 +61,10 @@ export default function Header() {
     >
       <div className="container mx-auto px-4 h-full flex items-center justify-between relative z-50">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2" aria-label="다나을신경외과의원 홈">
+        <Link href={localePath(locale, "/")} className="flex items-center gap-2" aria-label={t.homeLabel}>
           <Image
             src="/danaul/danaul_logo_with_text.png"
-            alt="다나을 신경외과 로고"
+            alt={t.logoAlt}
             width={150}
             height={50}
             priority
@@ -73,7 +73,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="주요 메뉴">
+        <nav className="hidden lg:flex items-center gap-8" aria-label={t.mainNav}>
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -93,8 +93,18 @@ export default function Header() {
             onClick={() => trackEvent("booking_click", { location: "header" })}
             className="px-5 py-2 bg-primary text-white rounded-full text-sm font-semibold hover:bg-blue-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
           >
-            네이버 예약하기
+            {t.book}
           </a>
+          <Link
+            href={switchTo.href}
+            lang={switchTo.locale}
+            hrefLang={switchTo.locale}
+            aria-label={t.switchAria}
+            onClick={() => trackEvent("language_switch", { to: switchTo.locale })}
+            className="px-3 py-1.5 border border-gray-300 rounded-full text-sm font-medium text-gray-700 hover:border-primary hover:text-primary transition-colors"
+          >
+            {t.switchLabel}
+          </Link>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -102,7 +112,7 @@ export default function Header() {
           type="button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="lg:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
-          aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
+          aria-label={isMobileMenuOpen ? t.closeMenu : t.openMenu}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-menu"
         >
@@ -144,7 +154,7 @@ export default function Header() {
       {/* Mobile Menu Drawer */}
       <nav
         id="mobile-menu"
-        aria-label="모바일 메뉴"
+        aria-label={t.mobileNav}
         aria-hidden={!isMobileMenuOpen}
         inert={!isMobileMenuOpen}
         className={`fixed top-0 right-0 bottom-0 w-[280px] bg-white transition-transform duration-300 lg:hidden pt-24 px-6 shadow-2xl ${
@@ -172,8 +182,21 @@ export default function Header() {
             }}
             className="w-full py-4 bg-primary text-white rounded-xl text-center font-bold text-lg mt-4 shadow-lg active:scale-95 transition-transform"
           >
-            네이버 예약하기
+            {t.book}
           </a>
+          <Link
+            href={switchTo.href}
+            lang={switchTo.locale}
+            hrefLang={switchTo.locale}
+            aria-label={t.switchAria}
+            onClick={() => {
+              trackEvent("language_switch", { to: switchTo.locale });
+              setIsMobileMenuOpen(false);
+            }}
+            className="w-full py-3 border border-gray-300 rounded-xl text-center font-medium text-gray-700"
+          >
+            {t.switchLabel}
+          </Link>
         </div>
       </nav>
     </header>

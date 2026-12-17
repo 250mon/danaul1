@@ -15,7 +15,7 @@ interface AnswerBlockProps {
   table?: { title: string } & AnswerTable;
   list?: { title: string; items: string[]; ordered?: boolean };
   /** What the physician still has to confirm in this block. */
-  draftNote: string;
+  draftNote?: string;
   tone?: "light" | "white";
 }
 
@@ -26,7 +26,7 @@ export default function AnswerBlock({ id, question, answer, table, list, draftNo
   return (
     <section id={`${id}-answer`} aria-labelledby={`${id}-answer-h`} className={`py-20 ${tone === "white" ? "bg-white" : "bg-slate-50"}`}>
       <div className="container mx-auto px-4 max-w-3xl">
-        <DraftNotice>{draftNote}</DraftNotice>
+        {draftNote && <DraftNotice>{draftNote}</DraftNotice>}
         <h2 id={`${id}-answer-h`} className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
           {question}
         </h2>

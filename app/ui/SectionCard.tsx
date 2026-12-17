@@ -12,6 +12,8 @@ interface SectionCardProps {
   backgroundImage: string;
   align?: "left" | "right";
   link?: string;
+  /** Link text; defaults to the Korean "<title> 자세히 보기". */
+  linkLabel?: string;
 }
 
 export default function SectionCard({
@@ -22,6 +24,7 @@ export default function SectionCard({
   backgroundImage,
   align = "left",
   link,
+  linkLabel,
 }: SectionCardProps) {
   return (
     <section id={id} className="relative py-20 md:py-32 overflow-hidden">
@@ -87,7 +90,7 @@ export default function SectionCard({
               href={link || "/contact"}
               className="inline-flex items-center gap-2 font-semibold text-primary hover:text-blue-800 transition-colors group"
             >
-              {title} 자세히 보기
+              {linkLabel ?? `${title} 자세히 보기`}
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </Link>
           </div>

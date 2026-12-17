@@ -2,11 +2,15 @@
 "use client";
 
 import Link from "next/link";
-import { CLINIC_INFO } from "../lib/clinic-info";
+import { usePathname } from "next/navigation";
+import { CLINIC_INFO, CLINIC_INFO_EN } from "../lib/clinic-info";
 import { trackEvent } from "../lib/analytics";
+import { isEnglishPath, localePath } from "../lib/i18n";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const pathname = usePathname() ?? "/";
+  if (isEnglishPath(pathname)) return <FooterEn year={currentYear} />;
 
   return (
     <footer className="bg-slate-50 border-t border-slate-100 py-12 text-slate-600">
@@ -104,6 +108,74 @@ export default function Footer() {
              {/* <a href="#" className="hover:text-slate-800">이용약관</a> */}
              {/* <a href="#" className="hover:text-slate-800">개인정보처리방침</a> */}
           </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterEn({ year }: { year: number }) {
+  const { areas, address, transit } = CLINIC_INFO_EN;
+  const link = (path: string) => localePath("en", path);
+  return (
+    <footer className="bg-slate-50 border-t border-slate-100 py-12 text-slate-600">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-8">
+          <div className="space-y-4 max-w-sm">
+            <h2 className="text-lg font-bold text-slate-800 tracking-tight">
+              {CLINIC_INFO_EN.name}
+              <span className="block text-sm font-medium text-slate-500">{CLINIC_INFO.name}</span>
+            </h2>
+            <address className="not-italic text-sm leading-relaxed">
+              <p>{address.full}</p>
+              <p className="mt-1 text-slate-500">{transit.subway}</p>
+              <p className="mt-2 text-slate-500">
+                Areas served: {areas.districts.join(" · ")} (
+                {[...areas.gwangjin.slice(0, 3), ...areas.seongdong.slice(0, 3)].join(", ")}, and more)
+              </p>
+              <p className="mt-2 text-slate-500">
+                <span className="font-medium text-slate-600">Phone:</span>{" "}
+                <a
+                  href={`tel:${CLINIC_INFO_EN.phoneInternational}`}
+                  onClick={() => trackEvent("tel_click", { location: "footer_en" })}
+                  className="hover:text-blue-600 transition-colors"
+                >
+                  {CLINIC_INFO_EN.phoneInternational}
+                </a>{" "}
+                <span className="text-slate-400">({CLINIC_INFO.phone} within Korea)</span>
+              </p>
+            </address>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+            <div className="space-y-3">
+              <p className="font-bold text-slate-800">Visit</p>
+              <ul className="space-y-2">
+                <li><Link href={link("/doctor")} className="hover:text-blue-600 transition-colors">Our Doctor</Link></li>
+                <li><Link href={link("/contact")} className="hover:text-blue-600 transition-colors">Hours &amp; Directions</Link></li>
+                <li><Link href={link("/exercise")} className="hover:text-blue-600 transition-colors">Exercise Videos</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-3">
+              <p className="font-bold text-slate-800">Clinics</p>
+              <ul className="space-y-2">
+                <li><Link href={link("/spine")} className="hover:text-blue-600 transition-colors">Spine</Link></li>
+                <li><Link href={link("/joint")} className="hover:text-blue-600 transition-colors">Joint</Link></li>
+                <li><Link href={link("/pain")} className="hover:text-blue-600 transition-colors">Pain</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-3">
+              <p className="font-bold text-slate-800">Clinics</p>
+              <ul className="space-y-2">
+                <li><Link href={link("/surgery")} className="hover:text-blue-600 transition-colors">Surgery</Link></li>
+                <li><Link href={link("/obesity")} className="hover:text-blue-600 transition-colors">Obesity</Link></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-8 border-t border-slate-200 text-xs text-slate-500">
+          <p>© {year} {CLINIC_INFO_EN.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>
