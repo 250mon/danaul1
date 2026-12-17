@@ -1,0 +1,24 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Korean neurosurgery clinic website (다나을신경외과의원). Patient-facing copy stays in Korean unless a task says otherwise.
+  Clinic facts (hours, phone, treatments, address, transit) are real-world claims. Never invent them; flag missing material facts instead of guessing.
+  All clinic facts live in app/lib/clinic-info.ts. Change SCHEDULE rather than the hours display strings, and never retype a fact in a page.
+  Home and layout meta descriptions are capped at 80 Korean characters (app/lib/seo.ts).
+  The home page mounts DanaulMobile and DanaulDesktop together and CSS (md, 768px) picks one. Changes must cover both, and the Hero is rendered once to keep a single h1.
+  Clinic pages are server components so they can export metadata. Do not add "use client" to them.
+  New routes go in the routes list in app/sitemap.ts.
+  New third-party scripts need a CSP allowlist entry in next.config.ts.
+  Any new NEXT_PUBLIC_* variable must be added as a build arg in both Dockerfile and docker-compose.yml. Never expose the Naver client secret as NEXT_PUBLIC_*.
+  Popup data is read from Redis, then popups-config.json, then defaultPopupContents. Editing defaultPopupContents does not change persisted popups. POST to the popups API resets all popups.
+  Keep using next/image for content photos, and keep asset filename case and spaces as they are.
+  There is no automated test suite. Verify with npm run build, lint, and browser checks, and report any check that could not be run.
+  Use the existing package manager for the task and avoid lockfile churn (both package-lock.json and pnpm-lock.yaml exist).
+
+rules:
+  tasks:
+    - Include a verification task (build/lint plus the viewport and route checks from the danaul-ui-check skill) for any UI change.
+    - Include a task to check for duplicate copies of a changed fact (see the danaul-content-update skill).
+  proposal:
+    - State whether the change affects already-persisted popup data or only source defaults.
