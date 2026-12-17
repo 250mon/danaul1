@@ -167,23 +167,25 @@ export default async function ConditionPage({ params }: { params: Promise<Params
 
         <Section id="treatments" title={c.headings?.treatments ?? "비수술 치료의 종류와 근거"}>
           {c.treatments.length ? (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-slate-600">
-                <caption className="sr-only">{c.name} 치료의 목적과 근거</caption>
-                <thead className="bg-slate-100 text-slate-800">
-                  <tr><th className="p-3">치료</th><th className="p-3">목적</th><th className="p-3">근거</th></tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 align-top">
-                  {c.treatments.map((t) => (
-                    <tr key={t.name}>
-                      <td className="p-3 font-semibold">{t.name}</td>
-                      <td className="p-3">{t.purpose}</td>
-                      <td className="p-3">{t.evidence}<Cites refs={t.refs} c={c} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <table className="w-full break-keep text-left text-slate-600 md:table-fixed">
+              <caption className="sr-only">{c.name} 치료의 목적과 근거</caption>
+              <thead className="sr-only bg-slate-100 text-slate-800 md:not-sr-only md:table-header-group">
+                <tr>
+                  <th className="p-3 md:w-[18%]">치료</th>
+                  <th className="p-3 md:w-[27%]">목적</th>
+                  <th className="p-3">근거</th>
+                </tr>
+              </thead>
+              <tbody className="block align-top md:table-row-group md:divide-y md:divide-slate-100">
+                {c.treatments.map((t) => (
+                  <tr key={t.name} className="mb-3 block rounded-lg border border-slate-200 p-4 md:mb-0 md:table-row md:rounded-none md:border-0 md:p-0">
+                    <td className="block pb-2 font-semibold text-slate-800 md:table-cell md:p-3 md:pb-3 md:text-slate-600">{t.name}</td>
+                    <td className="block py-1 before:mb-0.5 before:block before:text-xs before:font-semibold before:text-slate-500 before:content-['목적'] md:table-cell md:p-3 md:before:hidden">{t.purpose}</td>
+                    <td className="block py-1 before:mb-0.5 before:block before:text-xs before:font-semibold before:text-slate-500 before:content-['근거'] md:table-cell md:p-3 md:before:hidden">{t.evidence}<Cites refs={t.refs} c={c} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           ) : <Pending />}
         </Section>
 
