@@ -1,7 +1,7 @@
 import type { Condition } from "../conditions";
 
 // Clinic-specific text (answer, symptoms, clinicTreatments) is copied from
-// app/surgery/page.tsx (ingrowing section) - keep them in step. General medical sections come from
+// app/(ko)/surgery/page.tsx (ingrowing section) - keep them in step. General medical sections come from
 // sources that were opened and checked (see `references`); wording is draft
 // until the physician reviews it.
 export const ingrownToenail: Condition = {
@@ -10,7 +10,7 @@ export const ingrownToenail: Condition = {
   nameEn: "Ingrowing Toenail",
   clinic: { path: "/surgery", name: "외과 클리닉", anchor: "ingrowing" },
   published: true,
-  modified: "2026-12-15",
+  modified: "2026-12-18",
   description:
     "내향성 발톱(내성발톱)의 원인, 진단, 경과, 치료와 시술을 고려하는 경우를 근거 자료와 함께 정리했습니다.",
   answer:
@@ -23,7 +23,8 @@ export const ingrownToenail: Condition = {
   ],
   clinicTreatments: [
     {
-      "name": "부분 절제술"
+      "name": "부분 절제술",
+      "method": "간단한 절제술로 시술 시간이 10~15분 정도로 매우 짧고, 시술 직후 일상생활로 바로 복귀할 수 있으며, 통증이 거의 없거나 적고 재발률이 매우 낮습니다"
     },
     {
       "name": "교정 치료"

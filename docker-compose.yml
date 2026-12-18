@@ -1,3 +1,7 @@
+# Fixed project name so a bare `docker compose` command can never land on another
+# environment's containers and volumes.
+name: danaul1
+
 services:
   web:
     build:

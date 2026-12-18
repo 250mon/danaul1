@@ -53,7 +53,7 @@ export const SURGERY_EN: EnClinicPage = {
       title: "Ingrown Toenail",
       subtitle: "Ingrowing Toe Nail",
       description:
-        "A condition in which the nail digs into the flesh and causes pain and inflammation. Left alone, it can cause pain severe enough to make walking hard, along with secondary infection. It can be resolved with partial nail removal or corrective treatment.",
+        "A condition in which the nail digs into the flesh and causes pain and inflammation. Left alone, it can cause pain severe enough to make walking hard, along with secondary infection. It can be resolved with partial nail removal or corrective treatment. We treat ingrown toenails with a simple resection procedure that takes only about 10 to 15 minutes, lets you return to normal activity immediately, causes little or no pain, and has a very low recurrence rate.",
       points: [
         "The area around your big toe is red, swollen and painful.",
         "The pain gets worse when you wear shoes or walk.",
@@ -120,6 +120,10 @@ export const SURGERY_EN: EnClinicPage = {
     },
   },
   faq: [
+    {
+      q: "How long does ingrown toenail treatment take, and can I return to normal activity right away?",
+      a: "We treat ingrown toenails with a simple resection procedure. It takes only about 10 to 15 minutes, and you can return to normal activity immediately afterwards. There is little or no pain, and the recurrence rate is very low.",
+    },
     {
       q: "How can I tell whether an injury is a simple bruise or a fracture?",
       a: "A bruise and a fracture can look alike at first, so it is hard to tell them apart from the outside. If pressing on the injured spot causes a stabbing pain, the shape looks deformed or it is hard to put force on it, a fracture is suspected, and we check the bone with imaging such as X-ray.",

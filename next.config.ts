@@ -75,6 +75,9 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // Source photos are up to 6MB PNGs; cache the optimized variants hard.
     minimumCacheTTL: 31536000,
+    // Every `quality` used by an <Image> must be listed (required from Next 16);
+    // 75 is the default, 30 is SectionCard's background photos.
+    qualities: [30, 75],
   },
   async headers() {
     return [
