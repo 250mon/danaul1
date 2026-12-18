@@ -162,6 +162,13 @@ export default function Header() {
         }`}
       >
         <div className="flex flex-col gap-6">
+          <Link
+            href={localePath(locale, "/")}
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="text-lg font-medium text-gray-800 border-b border-gray-100 pb-4 hover:text-primary transition-colors"
+          >
+            {t.homeLink}
+          </Link>
           {navLinks.map((link) => (
             <Link
               key={link.name}

@@ -47,6 +47,7 @@ export const UI = {
   ko: {
     skip: "본문 바로가기",
     homeLabel: "다나을신경외과의원 홈",
+    homeLink: "홈",
     logoAlt: "다나을 신경외과 로고",
     mainNav: "주요 메뉴",
     mobileNav: "모바일 메뉴",
@@ -54,7 +55,6 @@ export const UI = {
     closeMenu: "메뉴 닫기",
     book: "네이버 예약하기",
     nav: [
-      { name: "진료안내", href: "/" },
       { name: "의료진", href: "/doctor" },
       { name: "척추클리닉", href: "/spine" },
       { name: "관절클리닉", href: "/joint" },
@@ -70,6 +70,7 @@ export const UI = {
   en: {
     skip: "Skip to main content",
     homeLabel: "Danaul Neurosurgery Clinic home",
+    homeLink: "Home",
     logoAlt: "Danaul Neurosurgery Clinic logo",
     mainNav: "Main menu",
     mobileNav: "Mobile menu",
@@ -77,7 +78,6 @@ export const UI = {
     closeMenu: "Close menu",
     book: "Book on Naver",
     nav: [
-      { name: "Overview", href: "/" },
       { name: "Doctor", href: "/doctor" },
       { name: "Spine", href: "/spine" },
       { name: "Joint", href: "/joint" },
