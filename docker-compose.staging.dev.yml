@@ -8,6 +8,10 @@
 # production-like staging, and REDIS_URL is not forwarded. If you browse from
 # another machine, list its origin in NEXT_DEV_ORIGINS (see .env.staging.example).
 # NEXT_PUBLIC_* values are read at runtime by `next dev`, so no build args.
+# Fixed project name so a bare `docker compose` command can never land on another
+# environment's containers and volumes.
+name: danaul-staging-dev
+
 services:
   web:
     build:

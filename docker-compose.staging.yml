@@ -7,6 +7,10 @@
 # the two never share state. REDIS_URL is deliberately not forwarded: staging
 # must not write popup edits into the production Redis. The build is noindex
 # (robots.txt, meta robots and X-Robots-Tag).
+# Fixed project name so a bare `docker compose` command can never land on another
+# environment's containers and volumes.
+name: danaul-staging
+
 services:
   web:
     build:
